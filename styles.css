@@ -182,23 +182,23 @@ a {
   width: 200px;
   height: 200px;
   top: 80px;
-  right: 5%;
+  right: 2%;
   animation: floralFloat 8s ease-in-out infinite;
 }
 
 .floral-bottom-left {
   width: 150px;
   height: 150px;
-  bottom: 10%;
-  left: 3%;
+  bottom: 5%;
+  left: 2%;
   animation: floralFloat 10s ease-in-out infinite reverse;
 }
 
 .floral-mid-right {
   width: 120px;
   height: 120px;
-  top: 55%;
-  right: 12%;
+  top: 65%;
+  right: 2%;
   animation: floralFloat 12s ease-in-out infinite;
 }
 
@@ -444,13 +444,31 @@ a {
   position: relative;
   overflow: hidden;
   aspect-ratio: 4/3;
+  background: linear-gradient(110deg, var(--beige-dark) 8%, var(--beige) 18%, var(--beige-dark) 33%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+.project-img.loaded {
+  animation: none;
+  background: none;
 }
 
 .project-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  opacity: 0;
+}
+
+.project-img img.loaded {
+  opacity: 1;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 
 .project-card:hover .project-img img {
@@ -570,6 +588,14 @@ a {
   width: 100%;
   max-height: 500px;
   object-fit: contain;
+  background: linear-gradient(110deg, #e8e8e8 8%, #f5f5f5 18%, #e8e8e8 33%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+  transition: opacity 0.4s ease;
+}
+
+.modal-content img.loaded {
+  animation: none;
   background: #f0f0f0;
 }
 
@@ -667,6 +693,100 @@ a {
   font-size: 0.85rem;
 }
 
+/* ===== Animations ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 8px rgba(232, 160, 180, 0.15), 0 4px 24px rgba(0,0,0,0.08); }
+  50% { box-shadow: 0 0 0 14px rgba(232, 160, 180, 0.08), 0 4px 24px rgba(0,0,0,0.08); }
+}
+
+.hero-content {
+  flex: 1;
+  animation: fadeInLeft 1s ease both;
+}
+
+.hero-image {
+  flex: 0 0 auto;
+  animation: fadeInRight 1s ease 0.3s both;
+}
+
+.hero-img-wrapper {
+  animation: pulse 4s ease-in-out infinite;
+}
+
+.hero-greeting {
+  animation: fadeInUp 0.8s ease both;
+}
+
+.hero-name {
+  animation: fadeInUp 0.8s ease 0.15s both;
+}
+
+.hero-subtitle {
+  animation: fadeInUp 0.8s ease 0.3s both;
+}
+
+.hero-university {
+  animation: fadeInUp 0.8s ease 0.45s both;
+}
+
+.btn-primary {
+  animation: fadeInUp 0.8s ease 0.6s both;
+}
+
+/* Scroll-triggered animations via class */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.skill-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contact-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.contact-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
   .hero {
@@ -739,5 +859,31 @@ a {
   .contact-links {
     flex-direction: column;
     align-items: center;
+  }
+
+  .floral {
+    opacity: 0.7;
+  }
+
+  .floral-top-right {
+    width: 80px;
+    height: 80px;
+    top: 100px;
+    right: 5%;
+  }
+
+  .floral-bottom-left {
+    width: 60px;
+    height: 60px;
+    bottom: 15%;
+    left: 5%;
+  }
+
+  .floral-mid-right {
+    width: 50px;
+    height: 50px;
+    top: auto;
+    bottom: 25%;
+    right: 5%;
   }
 }

@@ -81,6 +81,19 @@ document.querySelectorAll('.project-card').forEach(card => {
   observer.observe(card);
 });
 
+// ===== Lazy Loading fade-in =====
+document.querySelectorAll('.project-img img').forEach(img => {
+  if (img.complete) {
+    img.classList.add('loaded');
+    img.closest('.project-img').classList.add('loaded');
+  } else {
+    img.addEventListener('load', () => {
+      img.classList.add('loaded');
+      img.closest('.project-img').classList.add('loaded');
+    });
+  }
+});
+
 // ===== Modal =====
 const modal = document.getElementById('projectModal');
 const modalImg = document.getElementById('modalImg');
@@ -94,6 +107,8 @@ document.querySelectorAll('.project-card').forEach(card => {
     const project = projectsData[index];
     modalImg.src = project.img;
     modalImg.alt = project.title;
+    modalImg.classList.remove('loaded');
+    modalImg.onload = () => modalImg.classList.add('loaded');
     modalTitle.textContent = project.title;
     modalDesc.textContent = project.desc;
     modal.classList.add('active');
@@ -113,3 +128,31 @@ function closeModal() {
   modal.classList.remove('active');
   document.body.style.overflow = '';
 }
+
+// ===== Scroll animations for sections =====
+const animObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      animObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+// Animate about text
+document.querySelectorAll('.about-text, .section-title').forEach(el => {
+  el.classList.add('animate-on-scroll');
+  animObserver.observe(el);
+});
+
+// Animate skill items with stagger
+document.querySelectorAll('.skill-item').forEach((item, i) => {
+  item.style.transitionDelay = `${i * 0.1}s`;
+  animObserver.observe(item);
+});
+
+// Animate contact items with stagger
+document.querySelectorAll('.contact-item').forEach((item, i) => {
+  item.style.transitionDelay = `${i * 0.15}s`;
+  animObserver.observe(item);
+});
